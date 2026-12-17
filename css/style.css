@@ -306,8 +306,8 @@ textarea {
 }
 
 .shop-avatar-wrap {
-  width: 112px;
-  height: 112px;
+  width: 224px;
+  height: 224px;
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--ti-t1);
@@ -1044,8 +1044,8 @@ section[id] {
   }
 
   .shop-avatar-wrap {
-    width: 84px;
-    height: 84px;
+    width: 168px;
+    height: 168px;
   }
 
   .shop-name {
