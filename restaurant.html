@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>餐廳詳情 - Pet Moments</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="restaurant-page t4-fill t1-text">
+    <!-- 頂部導覽與搜尋 -->
+    <header class="topbar t4-fill">
+        <a href="index.html" class="brand-logo" aria-label="回首頁">
+            <img src="./img/logo.svg" alt="Pet Moments Logo">
+        </a>
+        <form action="explore.html" method="GET" class="flex search-bar t1-fill t5-text">
+            <img src="./img/search_icon.svg" alt="">
+            <input type="text" name="q" placeholder="SEARCH" aria-label="搜尋">
+        </form>
+        <button type="button" class="button t1-outline t1-text login-btn">Login</button>
+    </header>
+
+    <main>
+        <!-- 餐廳主視覺與簡介 -->
+        <section id="profile" class="shop-hero">
+            <div class="shop-hero-bg" aria-hidden="true"></div>
+
+            <div class="shop-hero-main">
+                <div class="shop-avatar-wrap t1-fill">
+                    <img id="shopAvatar" src="./img/avatar-placeholder.png" alt="莫平方 m² cafe">
+                </div>
+
+                <div class="shop-info" id="profileTrigger" style="cursor: pointer;">
+                    <h1 id="shopName" class="shop-name t1-text">莫平方 m² cafe</h1>
+                    <div id="shopSocials" class="shop-socials">
+                        <a href="#" class="t2-fill t5-text" aria-label="Facebook">F</a>
+                        <a href="#" class="t2-fill t5-text" aria-label="Website">W</a>
+                        <a href="#" class="t2-fill t5-text" aria-label="Twitter / X">T</a>
+                        <a href="#" class="t2-fill t5-text" aria-label="Video">V</a>
+                    </div>
+                    <p id="shopDesc" class="shop-desc t1-text font-light">
+                        店でデザートを食べたり、ペットと遊んだします<br>
+                        いいよ、こいよ。
+                    </p>
+                </div>
+
+                <div class="shop-hero-actions">
+                    <a href="#foods" class="button t3-fill t1-text tablet-only">Menu</a>
+                    <a id="openMapsBtn" href="#" target="_blank" rel="noopener" class="button t1-fill t5-text mobile-tablet-only">
+                        Open in Maps ↗
+                    </a>
+                </div>
+                <p class="shop-links-summary mobile-only t1-text">
+                    <a id="primarySocialLink" href="#">facebook.com</a> and 3 links
+                </p>
+            </div>
+
+            <nav class="side-nav t2-text" aria-label="頁面區塊導覽">
+                <a href="#profile">profile</a>
+                <a href="#news">News</a>
+                <a href="#foods">Foods</a>
+                <a href="#visit">visit</a>
+            </nav>
+        </section>
+
+        <!-- News 區塊 -->
+        <div class="mobile-tabs mobile-only" role="tablist" aria-label="內容分類">
+            <button type="button" class="mobile-tab is-active" role="tab" aria-selected="true" data-tab="news">News</button>
+            <button type="button" class="mobile-tab" role="tab" aria-selected="false" data-tab="foods">Menu</button>
+        </div>
+        <section id="news" class="section-block">
+            <h2 class="section-title t1-text">News</h2>
+            <div id="newsList" class="news-track">
+                <article class="news-card t3-fill t1-text">
+                    <div class="news-thumb t2-fill"></div>
+                    <h3 class="news-card-title t1-text">我個人認為</h3>
+                    <p class="news-card-text secondary t1-text">義大利麵經典美味 42 號濃淡士...</p>
+                </article>
+            </div>
+            <div class="view-all-row">
+                <a href="#" class="view-all-link t1-text">view all (15) &gt;</a>
+            </div>
+        </section>
+
+        <!-- Foods 區塊 -->
+        <section id="foods" class="section-block">
+            <h2 class="section-title t1-text">Foods</h2>
+            <div id="foodsRow1" class="foods-track">
+                <!-- 由 JS 渲染第一排餐點 / 菜單 -->
+            </div>
+            <div id="foodsRow2" class="foods-track">
+                <!-- 由 JS 渲染第二排餐點 / 照片 -->
+            </div>
+            <div class="view-all-row">
+                <a href="#" class="view-all-link t1-text">view all (15) &gt;</a>
+            </div>
+        </section>
+
+        <!-- Visit 店家資訊與地圖 -->
+        <section id="visit" class="section-block visit-section">
+            <h2 class="section-title t1-text">visit</h2>
+            <div class="visit-grid">
+                <div id="visitInfo" class="visit-info">
+                    <h3 class="t2-text">Opening hours</h3>
+                    <p id="openingHours" class="t1-text">
+                        Mon - Fri: 07:00 - 08:00,<br>
+                        Sat - Sun:
+                    </p>
+
+                    <h3 class="t2-text">Loc.</h3>
+                    <p id="shopAddress" class="t1-text">No. 134 號, Section 2, Heping E Rd, Longmen Village, Da'an District, Taipei City, 106320</p>
+
+                    <h3 class="t2-text">Tel.</h3>
+                    <p id="shopPhone" class="t1-text">0266396688</p>
+
+                    <p id="shopNotes" class="visit-notes t1-text font-light">
+                        Walk-ins only, $200 minimum spend.<br><br>
+                        (Reservations accepted, $300 minimum spend.<br>
+                        Phone reservations only, no minimum spend.<br>
+                        Online reservations only, $500 minimum spend.)
+                    </p>
+                </div>
+
+                <div id="mapContainer" class="map-box t3-fill">
+                    <!-- Google Map iframe 或地圖圖片 -->
+                </div>
+            </div>
+            <div id="reviewsBlock" class="reviews-block" aria-labelledby="reviewsHeading">
+                <div class="reviews-header">
+                    <h3 id="reviewsHeading" class="reviews-title t1-text">評論與評分</h3>
+                    <p class="secondary t1-text">歡迎分享您的用餐心得。評論會與您的 Google 顯示名稱一同公開。</p>
+                    <p id="reviewAuthHint" class="secondary t1-text">您可以發表評論。</p>
+                </div>
+
+                <form id="reviewForm" class="review-form">
+                    <div class="form-group">
+                        <select id="reviewRating" name="rating" class="review-select t1-fill t5-text" required>
+                            <option value="">選擇星等</option>
+                            <option value="5">★★★★★（5 顆星）</option>
+                            <option value="4">★★★★☆（4 顆星）</option>
+                            <option value="3">★★★☆☆（3 顆星）</option>
+                            <option value="2">★★☆☆☆（2 顆星）</option>
+                            <option value="1">★☆☆☆☆（1 顆星）</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="reviewComment" name="comment" rows="4" class="review-textarea t1-fill t5-text" placeholder="寫下你的用餐體驗..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="submitReviewBtn" class="review-submit-btn t5-fill t1-text">發表評論</button>
+                </form>
+
+                <div class="reviews-list-wrap">
+                    <p id="reviewCount" class="reviews-count t2-text">0 則評論</p>
+                    <div id="reviewList" class="review-list">
+                        <!-- 由 JS 從資料庫渲染評論卡片 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer t3-fill t1-text">
+        <p>Copyright © 2026 | blip.github.io | made by kfjhdhau</p>
+    </footer>
+
+    <script type="module" src="./js/restaurant.js"></script>
+    <!-- 行動版 Profile 詳細資訊底部抽屜 (Bottom Sheet) -->
+    <div id="profileBottomSheet" class="bottom-sheet" aria-hidden="true">
+        <div class="bottom-sheet-backdrop" id="closeSheetBackdrop"></div>
+        <div class="bottom-sheet-content t4-fill t1-text" role="dialog" aria-labelledby="sheetShopName">
+            <button type="button" id="closeSheetBtn" class="sheet-close t1-text" aria-label="關閉">✕</button>
+            
+            <div class="sheet-header">
+                <h2 id="sheetShopName" class="sheet-title">莫平方 m² cafe</h2>
+                <p id="sheetShopDesc" class="sheet-desc font-light">
+                    店でデザートを食べたり、ペットと遊んだします<br>
+                    いいよ、こいよ。
+                </p>
+                <p id="sheetShopAddr" class="sheet-address t2-text">No. 134 號, Section 2, Heping E Rd, Longmen Village, Da'an District, Taipei City, 106320</p>
+            </div>
+
+            <div class="sheet-social-list">
+                <div class="sheet-social-item">
+                    <span class="sheet-social-icon fb-icon">F</span>
+                    <div class="sheet-social-info">
+                        <span class="sheet-social-name">Facebook</span>
+                        <a href="https://www.facebook.com/ntue.edu.tw/" target="_blank" rel="noopener" class="sheet-social-link">https://www.facebook.com/ntue.edu.tw/</a>
+                    </div>
+                </div>
+
+                <div class="sheet-social-item">
+                    <span class="sheet-social-icon wc-icon">W</span>
+                    <div class="sheet-social-info">
+                        <span class="sheet-social-name">WeChat</span>
+                        <a href="https://www.facebook.com/ntue.edu.tw/" target="_blank" rel="noopener" class="sheet-social-link">https://www.facebook.com/ntue.edu.tw/</a>
+                    </div>
+                </div>
+
+                <div class="sheet-social-item">
+                    <span class="sheet-social-icon tw-icon">T</span>
+                    <div class="sheet-social-info">
+                        <span class="sheet-social-name">Twitter</span>
+                        <a href="https://www.facebook.com/ntue.edu.tw/" target="_blank" rel="noopener" class="sheet-social-link">https://www.facebook.com/ntue.edu.tw/</a>
+                    </div>
+                </div>
+
+                <div class="sheet-social-item">
+                    <span class="sheet-social-icon yt-icon">Y</span>
+                    <div class="sheet-social-info">
+                        <span class="sheet-social-name">Youtube</span>
+                        <a href="https://www.facebook.com/ntue.edu.tw/" target="_blank" rel="noopener" class="sheet-social-link">https://www.facebook.com/ntue.edu.tw/</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索餐廳 - Pet Moments</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="explore-page t4-fill t1-text">
+    <!-- 與 restaurant.html 相同的頂部導覽與搜尋 -->
+    <header class="topbar t4-fill">
+        <a href="index.html" class="brand-logo" aria-label="回首頁">
+            <img src="./img/logo.svg" alt="Pet Moments Logo">
+        </a>
+        <form action="explore.html" method="GET" class="flex search-bar t1-fill t5-text">
+            <img src="./img/search_icon.svg" alt="">
+            <input type="text" name="q" placeholder="SEARCH" aria-label="搜尋">
+        </form>
+        <button type="button" class="button t1-outline t1-text login-btn">Login</button>
+    </header>
+
+    <main class="explore-main">
+        <!-- 有搜尋參數才由 JS 顯示：搜尋 <關鍵字> 的結果 -->
+        <h1 id="exploreTitle" class="section-title t1-text" hidden></h1>
+
+        <!-- 餐廳卡片列表容器 -->
+        <section id="shopList" class="shop-list" aria-label="餐廳列表">
+            <article class="shop-card t1-fill t5-text" data-id="sample-1">
+                <a href="restaurant.html?id=sample-1" class="shop-card-link">
+                    <div class="shop-card-thumb t2-fill">
+                        <img src="./img/sample-shop.jpg" alt="MAO MAO LEE">
+                    </div>
+                    <div class="shop-card-body">
+                        <span class="shop-card-tag t3-text">PET FRIENDLY CAFE</span>
+                        <h2 class="shop-card-name t5-text">MAO MAO LEE</h2>
+                        <p class="shop-card-rating t3-text">★ 4.0 (1)</p>
+                    </div>
+                </a>
+                <button type="button" class="fav-btn t3-text" aria-label="收藏餐廳" aria-pressed="false">♡</button>
+            </article>
+        </section>
+
+        <!-- 列表最底部的投稿按鈕 -->
+        <div class="explore-footer-action">
+            <!-- <button type="button" id="openSubmitModalBtn" class="button t1-outline t1-text">投稿</button><br/><br/> -->
+            <p class="secondary t1-text">
+                找不到你想的店家？
+                <button type="button" id="openSubmitModalBtn" class="inline-submit-trigger">投稿</button>
+            </p>
+        </div>
+    </main>
+
+    <!-- 與 restaurant.html 相同的頁尾 -->
+    <footer class="site-footer t3-fill t1-text">
+        <p>Copyright © 2026 | blip.github.io | made by kfjhdhau</p>
+    </footer>
+
+    <!-- 投稿新餐廳彈出視窗 -->
+    <div id="submitShopModal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" id="closeSubmitBackdrop"></div>
+        <div class="modal-box submit-modal-box t1-fill t5-text" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+            <button type="button" id="closeSubmitBtn" class="modal-close t3-text" aria-label="關閉">✕</button>
+            <h2 id="submitModalTitle" class="sr-only">新增餐廳</h2>
+
+            <form id="submitShopForm" class="submit-form">
+                <div class="form-group">
+                    <label for="shopNameInput" class="t5-text">店名</label>
+                    <input type="text" id="shopNameInput" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopAddressInput" class="t5-text">地址</label>
+                    <input type="text" id="shopAddressInput" name="address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopFeatureInput" class="t5-text">特色</label>
+                    <textarea id="shopFeatureInput" name="feature" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopHoursInput" class="t5-text">營業時間（選填）</label>
+                    <textarea id="shopHoursInput" name="hours" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopPhoneInput" class="t5-text">電話（選填）</label>
+                    <input type="text" id="shopPhoneInput" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="shopMenuInput" class="t5-text">菜單（選填）</label>
+                    <textarea id="shopMenuInput" name="menu" rows="3" placeholder="填寫菜單內容或 HTTPS 網址"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitShopBtn" class="submit-btn t4-fill t1-text">新增餐廳</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- <script type="module" src="./js/explore.js"></script> -->
+</body>
+</html>
